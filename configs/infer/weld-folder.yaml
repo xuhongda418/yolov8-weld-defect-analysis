@@ -1,0 +1,16 @@
+name: weld-folder
+model: weld-prod
+backend: ""
+mode: offline
+queue_size: 4
+threads: true
+source:
+  type: folder
+  path: data/raw/weld
+  limit: 0
+outputs:
+  - type: json
+  - type: images
+    params:
+      every: 1
+      quality: 90

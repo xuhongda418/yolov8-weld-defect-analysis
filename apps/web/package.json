@@ -1,0 +1,23 @@
+{
+  "name": "odp-web",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "基于 YOLOv8 的钢材焊缝表面缺陷检测与区段分布分析系统 - 浏览器端",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "typescript": "^5.4.0",
+    "vite": "^5.0.0",
+    "vue-tsc": "^2.0.0"
+  }
+}

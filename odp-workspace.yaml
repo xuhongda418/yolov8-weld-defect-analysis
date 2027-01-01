@@ -1,0 +1,5 @@
+# 工作区标记文件。paths.py 靠往上找它来定位工作区根目录，别处一律向 paths 要路径。
+platform: odplatform
+version: 1
+title: 基于 YOLOv8 的钢材焊缝表面缺陷检测与区段分布分析系统
+dataset: weld

@@ -1,0 +1,17 @@
+name: weld-yolov8
+dataset: weld
+dataset_version: ""
+trainer: ultralytics
+arch: yolov8n
+pretrained: yolov8n.pt
+imgsz: 640
+params: {}
+framework:
+  epochs: 100
+  batch: 16
+  patience: 30
+  workers: 4
+  device: ""
+tracking:
+  mlflow: true
+  experiment: weld

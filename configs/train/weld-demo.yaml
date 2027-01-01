@@ -1,0 +1,13 @@
+name: weld-demo
+dataset: weld
+dataset_version: ""
+trainer: demo
+arch: demo-n
+pretrained: ""
+imgsz: 640
+params: {}
+framework:
+  epochs: 20
+  batch: 8
+tracking:
+  mlflow: false

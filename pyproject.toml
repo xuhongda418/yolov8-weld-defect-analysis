@@ -1,0 +1,53 @@
+[project]
+name = "odplatform"
+version = "0.9.0"
+description = "基于 YOLOv8 的钢材焊缝表面缺陷检测与区段分布分析系统"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "click>=8.1",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+train = ["ultralytics>=8.3", "mlflow>=2.10"]
+export = ["onnx>=1.16", "onnxruntime>=1.18"]
+infer = ["opencv-python>=4.9"]
+web = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+all = [
+  "ultralytics>=8.3",
+  "mlflow>=2.10",
+  "onnx>=1.16",
+  "onnxruntime>=1.18",
+  "opencv-python>=4.9",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+odp = "odplatform.cli.main:main"
+odp-api = "odp_api.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/odplatform", "apps/api/src/odp_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "apps/api/src"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

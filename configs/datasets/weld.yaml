@@ -1,0 +1,81 @@
+name: weld
+format: voc
+task: detect
+classes:
+  - porosity
+  - crack
+  - spatter
+display_names:
+  porosity: 气孔
+  crack: 裂纹
+  spatter: 飞溅
+source:
+  dir: weld
+  missing_label: no_objects
+  batch: B2401
+  station: 工位-01
+split:
+  method: stratified
+  params: {}
+  ratios:
+    - 0.7
+    - 0.15
+    - 0.15
+  seed: 0
+  min_per_class: 5
+  max_background: 1.0
+clean:
+  drop_sample:
+    - unlabeled
+    - duplicate
+    - unreadable
+  drop_object:
+    - degenerate
+    - too_small
+    - unknown_class
+  clip_box:
+    - out_of_bounds
+checks: {}
+weld:
+  roi:
+    strategy: auto
+    params:
+      margin: 0.04
+      threshold: 0.35
+      orientation: horizontal
+  preprocess:
+    - type: clahe
+      params:
+        clip: 2.5
+        grid: 8
+    - type: denoise
+      params:
+        k: 3
+  orientation: horizontal
+  sections: 10
+  lateral:
+    left: 0.33
+    middle: 0.34
+  geometry:
+    mm_per_px: 0.05
+    note: 标定块 20 mm / 400 px
+  grades:
+    - name: A
+      max_count: 0
+      max_area_ratio: 0.0
+      text: 合格
+    - name: B
+      max_count: 2
+      max_area_ratio: 0.005
+      text: 轻微
+    - name: C
+      max_count: 5
+      max_area_ratio: 0.02
+      text: 较重
+    - name: D
+      max_count: 9999
+      max_area_ratio: 1.0
+      text: 严重
+  hot_spot:
+    method: mean+std
+    top: 3

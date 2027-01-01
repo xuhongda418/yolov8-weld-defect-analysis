@@ -1,0 +1,26 @@
+# 原始数据、生成物、缓存、应用数据：都不进 git
+data/raw/
+data/processed/
+models/pretrained/
+runs/
+cache/
+mlflow/
+var/
+.odp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# 前端
+apps/web/node_modules/
+apps/web/dist/
+apps/web/src/api/schema.d.ts
+
+# 系统
+.DS_Store
+Thumbs.db
